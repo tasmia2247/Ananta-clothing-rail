@@ -1,0 +1,52 @@
+{
+  "name": "ananta-buyer-portal",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,site,portal,admin -c blue,green,magenta,yellow \"npm:dev:api\" \"npm:dev:site\" \"npm:dev:portal\" \"npm:dev:admin\"",
+    "dev:api": "tsx watch --clear-screen=false server/index.ts --api-port=4000",
+    "dev:site": "vite --mode site",
+    "dev:portal": "vite --mode portal",
+    "dev:admin": "vite --mode admin",
+    "dev:all-in-one": "vite",
+    "build": "npm run typecheck && vite build --mode site && vite build --mode portal && vite build --mode admin",
+    "start": "tsx server/index.ts --serve-apps",
+    "seed": "tsx server/seed.ts",
+    "test": "node --import tsx --test --test-timeout=300000 tests/api.test.ts",
+    "db:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-postgres.ps1",
+    "db:import": "tsx server/scripts/import-sqlite.ts",
+    "db:reset": "tsx server/scripts/reset-db.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p server/tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "express": "^4.22.3",
+    "multer": "^1.4.4",
+    "nodemailer": "^11.4.1",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.25",
+    "@types/multer": "^1.4.13",
+    "@types/node": "^22.20.8",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vite": "^6.0.0"
+  },
+  "description": "Ananta B2B garment catalog and buyer ordering portal",
+  "engines": {
+    "node": ">=22.13"
+  }
+}

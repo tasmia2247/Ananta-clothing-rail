@@ -1,0 +1,20 @@
+# dependencies and builds
+node_modules/
+dist/
+
+# runtime data: database, uploads, email outbox (recreated by the seed on first run)
+data/
+server/data/
+
+# secrets and local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# raw downloads of the original Framer component (src/ProductRail.js is the working copy)
+vendor/
+
+# logs and OS files
+*.log
+.DS_Store
+Thumbs.db
